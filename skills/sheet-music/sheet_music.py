@@ -1308,14 +1308,33 @@ def seite_zeichnen(svg, noten, texte, werte, palette, zeilen_zahl, fuss, probe_f
     if not werte["bar-numbers"]:
         svg = re.sub(r'<path class="MeasureNumber" [^>]*/>\s*', "", svg)
     if fuss:
-        beschriftung.append(f'<text x="{breite*0.07:.1f}" y="{hoehe - hoehe*0.025:.1f}" class="f" '
-                            f'font-size="{32*s:.0f}">{html.escape(fuss)}</text>')
+        groesse_f = 32 * s
+        zeilen_f = fusszeilen(fuss, breite * 0.86, groesse_f)
+        for i, zeile in enumerate(zeilen_f):
+            y = hoehe - hoehe * 0.025 - (len(zeilen_f) - 1 - i) * groesse_f * 1.25
+            beschriftung.append(f'<text x="{breite*0.07:.1f}" y="{y:.1f}" class="f" '
+                                f'font-size="{groesse_f:.0f}">{html.escape(zeile)}</text>')
     ende = svg.rindex("</svg>")
     svg = svg[:ende] + "".join(beschriftung) + svg[ende:]
     if marken:
         at = svg.index('<polyline class="StaffLines"')
         svg = svg[:at] + "".join(marken) + svg[at:]
     return svg, gefunden, ab_gefunden
+
+
+def fusszeilen(text, max_breite, groesse):
+    """Bricht die Fußzeile an Leerzeichen um, damit nichts rechts abgeschnitten wird (Befund B3)."""
+    zeilen, aktuell = [], ""
+    for wort in text.split(" "):
+        probe = (aktuell + " " + wort).strip()
+        if aktuell and len(probe) * groesse * 0.5 > max_breite:
+            zeilen.append(aktuell)
+            aktuell = wort
+        else:
+            aktuell = probe
+    if aktuell:
+        zeilen.append(aktuell)
+    return zeilen
 
 
 def farbe_attr(n, palette):
@@ -1413,8 +1432,30 @@ def cmd_status(args):
     return 0
 
 
+def groesse_text(n):
+    return f"{n} Bytes" if n < 1024 else f"{n / 1024:.1f} KB" if n < 1024 * 1024 else f"{n / 1024 / 1024:.1f} MB"
+
+
 def cmd_holen(args):
     st = Stueck(args.projekt, args.stueck)
+    if args.plan:
+        # Befund B4: Größe vor dem Laden nennen, ohne etwas zu schreiben
+        url = args.url
+        if url.startswith(("http://", "https://")):
+            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "sheet-music/" + VERSION})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                laenge = r.headers.get("Content-Length")
+            name = urllib.parse.unquote(pathlib.PurePosixPath(urllib.parse.urlparse(url).path).name) or "download"
+            print(f"datei: {name}")
+            print(f"größe: {groesse_text(int(laenge)) if laenge else 'unbekannt'}")
+        else:
+            quelle = pathlib.Path(url).expanduser()
+            if not quelle.is_file():
+                raise Fehler(f"Datei fehlt: {quelle}")
+            print(f"datei: {quelle.name}")
+            print(f"größe: {groesse_text(quelle.stat().st_size)}")
+        print(f"ziel: {st.source}/")
+        return 0
     st.source.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         roh = pathlib.Path(t) / "download"
@@ -1619,6 +1660,7 @@ def parser():
     s.add_argument("stueck")
     s.add_argument("url")
     s.add_argument("--member")
+    s.add_argument("--plan", action="store_true")
     s = sub.add_parser("notiz")
     s.add_argument("projekt")
     s.add_argument("stueck")

@@ -32,7 +32,7 @@ Die MuseScore-Datei ist der Quellcode, das Blatt wird daraus gebaut. Was der Use
 |---|---|
 | `check` | Voraussetzungen; je Zeile `ok: …` bzw. `fehlt: …` |
 | `status <projekt> "<Stück>"` | gibt es Schublade, Quelle, Blatt; die gemerkten Einstellungen |
-| `holen <projekt> "<Stück>" <url> [--member <datei>]` | Originaldatei nach `@Source/` laden, aus einem Zip nur `<datei>` |
+| `holen <projekt> "<Stück>" <url> [--member <datei>] [--plan]` | Originaldatei nach `@Source/` laden, aus einem Zip nur `<datei>`; mit `--plan` nur Dateiname und Größe nennen, nichts schreiben |
 | `notiz <projekt> "<Stück>" --source "<quelle>" --license "<lizenz>" [--edition "<fassung>"] [--link <seite>] [--file-link <datei-url>]` | Notiz zur Originaldatei |
 | `bauen <projekt> "<Stück>" [--color true\|false] [--shape rect\|circle] [--chords true\|false] [--tones true\|false] [--tones-position beside\|below] [--names german\|international] [--bar-numbers true\|false]` | Quelle einlesen bzw. lesen, genannte Einstellungen merken, Blatt und MIDI bauen |
 | `finger <projekt> "<Stück>" <takt> rechts\|links <ton> <1–5\|weg> [--nr <n>]` | einen Finger in die Quelle eintragen, ohne zu bauen |
@@ -71,7 +71,7 @@ Ruf `status` auf.
 1. **Quellen:** Lies die Einträge in `@/@Also/` des Projekts und der Masterspaces darüber (im Scope). Notenquellen sind die mit `purpose: sheet-music` im Frontmatter. Gibt es welche, suchst du nur dort, ohne zu fragen. Gibt es keine, frag: „Standards (Mutopia, Cantorion, IMSLP) (Empfohlen)“ oder eine eigene Quelle. Danach frag „Soll ich mir das merken?“; bei Ja nennst du Quelle, Datei und Projekt und schreibst den Eintrag nach der Regel *Also* mit `purpose: sheet-music` erst nach einem weiteren Ja. Eine unklare Antwort zählt als Nein. Ein Zusatz im Auftrag („such nur in meinem Ordner“) gilt für dieses Stück vor allem anderen.
 2. **Suchen** in den Quellen in ihrer Reihenfolge (Standards: Mutopia, Cantorion, IMSLP), mit Suche und Abruf des Hosts. Findest du in eingetragenen Quellen nichts, sag das und frag, ob du bei den Standards suchen darfst.
 3. **Format:** MusicXML (`.musicxml`, `.mxl`, `.xml`) vor MIDI (`.mid`) vor PDF.
-4. **Vor dem Laden** nennst du Dateiname, Quelle (Link), Lizenz und Größe, bei einem Zip die Datei darin, und fragst. Nach Ja: `holen`, dann `notiz` mit Quelle, Lizenz wörtlich wie bei der Quelle und Fassung (vereinfachte Fassungen als solche).
+4. **Vor dem Laden** rufst du `holen … --plan` auf und nennst Dateiname, Quelle (Link), Lizenz und die Größe aus der Zeile `größe:`, bei einem Zip die Datei darin, und fragst. Nach Ja: `holen`, dann `notiz` mit Quelle, Lizenz wörtlich wie bei der Quelle und Fassung (vereinfachte Fassungen als solche).
 
 ## 5. Bauen
 
