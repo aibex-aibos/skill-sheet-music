@@ -14,4 +14,4 @@ Umsetzungsplan Memo 26, freigegeben in Memo 27.
 | 8 | Holen und Notiz | ☑ | `holen` auch aus Zip, `notiz`; nur PDF legt das Blatt unverändert ab |
 | 9 | `SKILL.md` und README | ☑ | nach Spec 01 und 06, feste Sätze; Prüfliste `anja-pruefen` ohne Befund |
 | 10 | Läufer für headless Schritte | ☑ | `MSS-Sheet-Music/@Test/run.py`, an einem echten Transkript geprüft |
-| 11 | Release-Kandidat `v0.1.0-rc1` | ☑ | 23 Unit-Tests über `worker-muse-score` 0.1.0 bestanden; Kurzprobe im Testprojekt (Memo 29) |
+| 11 | Release-Kandidat | ☑ | 23 Unit-Tests über `worker-muse-score` 0.1.0 bestanden; Kurzprobe im Testprojekt (Memo 29); `rc2` mit B3, B4 (Memo 29) |
