@@ -1,0 +1,9 @@
+skill-sheet-music
+Copyright 2026 AIbex KG
+
+This product includes software developed at AIbex KG (https://www.aibex.at).
+"AIbex" and "AIbex AIBOS" are trademarks of AIbex KG and are not licensed under the Apache License, Version 2.0.
+
+The skill uses MuseScore Studio (GPL 3, https://musescore.org) through the package worker-muse-score;
+MuseScore is not part of this package. Sheets built by the skill embed the fonts Edwin Bold and
+Edwin Italic from the installed MuseScore.

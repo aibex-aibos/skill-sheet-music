@@ -1,0 +1,14 @@
+name: skill-sheet-music
+version: 0.1.0
+type: skill
+description: >-
+  Baut zu einem Musikstück ein Notenblatt für Klavier (PDF, MuseScore-Datei, MIDI), schwarz oder
+  farbig, mit Akkorden, Tonfolge und Taktnummern, und trägt Fingersätze nach (macOS, Google Chrome,
+  MuseScore über worker-muse-score)
+requires:
+  aibos: ">=0.12,<1.0"
+depends:
+  worker-muse-score: "~=0.1"
+contents:
+  skills: [sheet-music]
+license: Apache-2.0
