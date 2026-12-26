@@ -1,5 +1,5 @@
 name: skill-sheet-music
-version: 0.1.0
+version: 0.1.0-rc1
 type: skill
 description: >-
   Baut zu einem Musikstück ein Notenblatt für Klavier (PDF, MuseScore-Datei, MIDI), schwarz oder
