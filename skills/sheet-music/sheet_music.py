@@ -227,7 +227,7 @@ class Stueck:
 # ---------------------------------------------------------------- Programme
 
 def mscore_pfad():
-    pfad = os.environ.get("SHEET_MUSIC_MSCORE") or str(pathlib.Path.home() / ".aibos/bin/mscore")
+    pfad = os.environ.get("SHEET_MUSIC_MSCORE") or str(pathlib.Path.home() / ".aibos/bin/muse-score")
     return pfad
 
 
@@ -243,8 +243,9 @@ def schriften_ordner():
         kandidaten.append(echt.parent.parent / "Resources" / "fonts")
     except OSError:
         pass
-    kandidaten += [pathlib.Path(p).parent for p in glob.glob(
-        str(pathlib.Path.home() / ".aibos/workers/worker-muse-score/**/Edwin-Bold.otf"), recursive=True)]
+    for wurzel in ("workers", "models"):
+        kandidaten += [pathlib.Path(p).parent for p in glob.glob(
+            str(pathlib.Path.home() / ".aibos" / wurzel / "worker-muse-score/**/Edwin-Bold.otf"), recursive=True)]
     kandidaten.append(pathlib.Path("/Applications/MuseScore 4.app/Contents/Resources/fonts"))
     for k in kandidaten:
         if (k / "Edwin-Bold.otf").is_file():
