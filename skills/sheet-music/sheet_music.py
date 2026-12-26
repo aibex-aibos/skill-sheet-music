@@ -1454,6 +1454,22 @@ def cmd_holen(args):
                 raise Fehler(f"Datei fehlt: {quelle}")
             print(f"datei: {quelle.name}")
             print(f"größe: {groesse_text(quelle.stat().st_size)}")
+            name = quelle.name
+        if name.lower().endswith(".zip"):
+            # Befund B6: bei einem Archiv die enthaltenen Dateien nennen; geladen wird nur in einen
+            # temporären Ordner, im Projekt entsteht nichts
+            with tempfile.TemporaryDirectory() as t:
+                roh = pathlib.Path(t) / "archiv.zip"
+                if url.startswith(("http://", "https://")):
+                    req = urllib.request.Request(url, headers={"User-Agent": "sheet-music/" + VERSION})
+                    with urllib.request.urlopen(req, timeout=120) as r:
+                        roh.write_bytes(r.read())
+                else:
+                    shutil.copyfile(pathlib.Path(url).expanduser(), roh)
+                with zipfile.ZipFile(roh) as z:
+                    for info in z.infolist():
+                        if not info.is_dir():
+                            print(f"enthält: {info.filename} ({groesse_text(info.file_size)})")
         print(f"ziel: {st.source}/")
         return 0
     st.source.mkdir(parents=True, exist_ok=True)

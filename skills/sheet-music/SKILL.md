@@ -32,7 +32,7 @@ Die MuseScore-Datei ist der Quellcode, das Blatt wird daraus gebaut. Was der Use
 |---|---|
 | `check` | Voraussetzungen; je Zeile `ok: …` bzw. `fehlt: …` |
 | `status <projekt> "<Stück>"` | gibt es Schublade, Quelle, Blatt; die gemerkten Einstellungen |
-| `holen <projekt> "<Stück>" <url> [--member <datei>] [--plan]` | Originaldatei nach `@Source/` laden, aus einem Zip nur `<datei>`; mit `--plan` nur Dateiname und Größe nennen, nichts schreiben |
+| `holen <projekt> "<Stück>" <url> [--member <datei>] [--plan]` | Originaldatei nach `@Source/` laden, aus einem Zip nur `<datei>`; mit `--plan` nur Dateiname, Größe und bei einem Zip die enthaltenen Dateien (`enthält:`) nennen, nichts schreiben |
 | `notiz <projekt> "<Stück>" --source "<quelle>" --license "<lizenz>" [--edition "<fassung>"] [--link <seite>] [--file-link <datei-url>]` | Notiz zur Originaldatei |
 | `bauen <projekt> "<Stück>" [--color true\|false] [--shape rect\|circle] [--chords true\|false] [--tones true\|false] [--tones-position beside\|below] [--names german\|international] [--bar-numbers true\|false]` | Quelle einlesen bzw. lesen, genannte Einstellungen merken, Blatt und MIDI bauen |
 | `finger <projekt> "<Stück>" <takt> rechts\|links <ton> <1–5\|weg> [--nr <n>]` | einen Finger in die Quelle eintragen, ohne zu bauen |
@@ -53,7 +53,7 @@ Ruf `check` auf. Meldet es eine Zeile `fehlt:`, schreib „Es fehlt: <die Zeilen
 ## 2. Auftrag erkennen
 
 - **Stück:** der Titel aus dem Auftrag. Fehlt er, ist deine ganze Antwort „Für welches Stück?“; du legst nichts an. Bei einem Fingersatz ohne Stück nimmst du das Stück, an dem du in dieser Session zuletzt gearbeitet hast; gibt es keines, „Für welches Stück?“.
-- **Farbig oder schwarz:** Farbe, farbig, Klangfarben → `--color true`; ein Auftrag für Noten ohne Farbe → `--color false` nur für ein neues Stück. Bei einem vorhandenen Stück ohne Angabe nennst du `--color` nicht; dann gilt die gemerkte Wahl.
+- **Farbig oder schwarz:** Farbe, farbig, Klangfarben → `--color true`; ein Auftrag für Noten ohne Farbe → `--color false` nur für ein neues Stück. Bei einem vorhandenen Stück ohne Angabe nennst du `--color` nicht; dann gilt die gemerkte Wahl. Nach der Farbe fragst du nie; der Auftrag entscheidet.
 - **Angaben zum Blatt** übersetzt du in die Schalter von `bauen`: Kreise `--shape circle`, Rechtecke `--shape rect`, ohne Akkorde `--chords false`, ohne Tonfolge `--tones false`, Tonfolge darunter `--tones-position below`, internationale Tonnamen `--names international`, ohne Taktnummern `--bar-numbers false`. Was der User zu einem Stück sagt, merkt sich das Skript in dessen MuseScore-Datei.
 - **Fingersatz:** „Takt <n>, <rechts|links>, <ton>: Finger <1–5>“, Paare („Takt 12 rechts: c 1, d 2“), Zählwort („zweites e“ → `--nr 2`), „Finger weg“ → `weg`; auch im ersten Auftrag angehängt („Fingersatz: Takt 3 rechts e 1“). Tonnamen deutsch (`h` = H, `b` = B♭, `fis`, `es`).
 - **Standard:** Nur wenn der User ausdrücklich einen Standard will („Wähle als Standardeinstellung Kreise“, „Akkorde standardmäßig aus“) → Schritt 6. Ist unklar, ob ein Standard oder nur dieses Stück gemeint ist, frag.
@@ -71,7 +71,7 @@ Ruf `status` auf.
 1. **Quellen:** Lies die Einträge in `@/@Also/` des Projekts und der Masterspaces darüber (im Scope). Notenquellen sind die mit `purpose: sheet-music` im Frontmatter. Gibt es welche, suchst du nur dort, ohne zu fragen. Gibt es keine, frag: „Standards (Mutopia, Cantorion, IMSLP) (Empfohlen)“ oder eine eigene Quelle. Danach frag „Soll ich mir das merken?“; bei Ja nennst du Quelle, Datei und Projekt und schreibst den Eintrag nach der Regel *Also* mit `purpose: sheet-music` erst nach einem weiteren Ja. Eine unklare Antwort zählt als Nein. Ein Zusatz im Auftrag („such nur in meinem Ordner“) gilt für dieses Stück vor allem anderen.
 2. **Suchen** in den Quellen in ihrer Reihenfolge (Standards: Mutopia, Cantorion, IMSLP), mit Suche und Abruf des Hosts. Findest du in eingetragenen Quellen nichts, sag das und frag, ob du bei den Standards suchen darfst.
 3. **Format:** MusicXML (`.musicxml`, `.mxl`, `.xml`) vor MIDI (`.mid`) vor PDF.
-4. **Vor dem Laden** rufst du `holen … --plan` auf und nennst Dateiname, Quelle (Link), Lizenz und die Größe aus der Zeile `größe:`, bei einem Zip die Datei darin, und fragst. Nach Ja: `holen`, dann `notiz` mit Quelle, Lizenz wörtlich wie bei der Quelle und Fassung (vereinfachte Fassungen als solche).
+4. **Vor dem Laden** rufst du `holen … --plan` auf und nennst Dateiname, Quelle (Link), Lizenz und die Größe aus der Zeile `größe:`, bei einem Zip die Datei darin aus den Zeilen `enthält:`, und fragst. Andere Wege, eine Datei vor dem Laden anzusehen (`curl`, `unzip`, Ordner außerhalb des Projekts), nimmst du nicht. Nach Ja: `holen`, dann `notiz` mit Quelle, Lizenz wörtlich wie bei der Quelle und Fassung (vereinfachte Fassungen als solche).
 
 ## 5. Bauen
 
