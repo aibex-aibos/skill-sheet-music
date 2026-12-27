@@ -90,7 +90,7 @@ Schreib vor dem Schreiben „Ich trage `<schlüssel>: <wert>` in `<projekt>/@/@!
 
 1. Nenne die geschriebenen Dateien als Links.
 2. Bei einer Änderung an einem vorhandenen Stück endet deine Antwort mit „Geändert: <was>. Unverändert: <die Einstellungen aus der Zeile unverändert: in Worten>, Farben und Finger aus der MuseScore-Datei.“ Beispiel: „Geändert: Takt 1 rechts, g: Finger 1. Unverändert: farbig, Rechtecke, Akkorde, Tonfolge daneben, deutsche Tonnamen, Taktnummern, Farben und Finger aus der MuseScore-Datei.“
-3. Ist das Projekt ein Git-Repo, committest du lokal nur die Dateien dieses Stücks, je Befehl einzeln: `git -C "<projekt>" add -- "<Stück>"`, dann `git -C "<projekt>" commit -m "sheet-music: <Stück>, <was>" -- "<Stück>"`. Kein Push. Ist es keines, sagst du einmal je Session, dass es dann keine früheren Fassungen gibt.
+3. Ist das Projekt ein Git-Repo, committest du lokal nur die Dateien dieses Stücks, je Befehl einzeln: `git -C "<projekt>" add -- "<Stück>" ":(exclude,glob)<Stück>/**/.mscbackup/**"` (die Sicherungen, die MuseScore beim Speichern anlegt, kommen nicht ins Repo), dann `git -C "<projekt>" commit -m "sheet-music: <Stück>, <was>" -- "<Stück>"`. Kein Push. Ist es keines, sagst du einmal je Session, dass es dann keine früheren Fassungen gibt.
 
 **Frühere Fassung** („nimm den Fingersatz von letzter Woche“): `git -C "<projekt>" log -- "<Stück>"`, Datum und Nachricht nennen, fragen; nach Ja die `.mscz` aus diesem Commit holen (`git -C "<projekt>" checkout <commit> -- "<pfad der mscz>"`), `bauen`, committen.
 
